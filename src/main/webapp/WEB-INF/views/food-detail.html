@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiet mon an</title>
+</head>
+<body>
+<h2>Chi tiet mon an</h2>
+
+<p th:if="${successMessage}" th:text="${successMessage}" style="color: green"></p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Ma mon</th>
+    <td th:text="${food.id}"></td>
+  </tr>
+  <tr>
+    <th>Ten mon</th>
+    <td th:text="${food.name}"></td>
+  </tr>
+  <tr>
+    <th>Danh muc</th>
+    <td th:text="${food.category}"></td>
+  </tr>
+  <tr>
+    <th>Gia tien</th>
+    <td th:text="${food.price}"></td>
+  </tr>
+  <tr>
+    <th>Ten file anh</th>
+    <td th:text="${food.imageFileName}"></td>
+  </tr>
+  <tr>
+    <th>Duong dan vat ly</th>
+    <td th:text="${food.imagePath}"></td>
+  </tr>
+</table>
+
+<p>
+  <a th:href="@{/food/add}">Quay lai trang them mon</a>
+</p>
+</body>
+</html>
+

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Them mon an moi</title>
+</head>
+<body>
+<h2>Them mon an moi</h2>
+
+<p th:if="${successMessage}" th:text="${successMessage}" style="color: green"></p>
+<p th:if="${errorMessage}" th:text="${errorMessage}" style="color: red"></p>
+
+<form th:action="@{/food/add}" th:object="${food}" method="post" enctype="multipart/form-data">
+  <div>
+    <label>Ten mon an:</label>
+    <input type="text" th:field="*{name}">
+    <p th:if="${nameError}" th:text="${nameError}" style="color: red"></p>
+  </div>
+
+  <div>
+    <label>Danh muc:</label>
+    <select th:field="*{category}">
+      <option value="">-- Chon danh muc --</option>
+      <option th:each="category : ${categories}" th:value="${category}" th:text="${category}"></option>
+    </select>
+    <p th:if="${categoryError}" th:text="${categoryError}" style="color: red"></p>
+  </div>
+
+  <div>
+    <label>Gia tien:</label>
+    <input type="number" step="0.01" min="0" th:field="*{price}">
+    <p th:if="${priceError}" th:text="${priceError}" style="color: red"></p>
+  </div>
+
+  <div>
+    <label>Hinh anh:</label>
+    <input type="file" name="image" accept="image/*">
+    <p th:if="${imageError}" th:text="${imageError}" style="color: red"></p>
+  </div>
+
+  <button type="submit">Them mon</button>
+</form>
+
+<h3>Danh sach mon da them (In-memory)</h3>
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+  <tr>
+    <th>Ma mon</th>
+    <th>Ten mon</th>
+    <th>Danh muc</th>
+    <th>Gia tien</th>
+    <th>File anh</th>
+    <th>Chi tiet</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:if="${#lists.isEmpty(foods)}">
+    <td colspan="6">Chua co du lieu</td>
+  </tr>
+  <tr th:each="item : ${foods}">
+    <td th:text="${item.id}"></td>
+    <td th:text="${item.name}"></td>
+    <td th:text="${item.category}"></td>
+    <td th:text="${item.price}"></td>
+    <td th:text="${item.imageFileName}"></td>
+    <td><a th:href="@{/food/detail(id=${item.id})}">Xem</a></td>
+  </tr>
+  </tbody>
+</table>
+</body>
+</html>
+
+
